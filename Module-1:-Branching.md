@@ -2,11 +2,11 @@
 
 - [Control Flow](#control-flow)
 - [Branching](#branching)
-    + [If](#if)
-    + [If-Else](#percabangan-if-else)
-    + [If-Else if](#percabangan-if-elseif)
-    + [Switch-Case](#percabangan-switch-case)
-    + [Operator Kondisional ( ? : )](#operator-kondisional--)
+    + [If](#if-statement)
+    + [If-Else](#if-else-statement)
+    + [If-Else if](#if-else-if-statement)
+    + [Switch-Case](#switch-case-branching)
+    + [Conditional Operator ( ? : )](#conditional-operator)
 - [Exercises](#exercises)
 
 # Control Flow

@@ -4,9 +4,9 @@
 - [Percabangan](#percabangan)
     + [If](#percabangan-if)
     + [If-Else](#percabangan-if-else)
-    + [If-Else if](#percabangan-if-elseif)
+    + [If-Else if](#percabangan-if-else-if)
     + [Switch-Case](#percabangan-switch-case)
-    + [Operator Kondisional ( ? : )](#operator-kondisional--)
+    + [Operator Kondisional ( ? : )](#operator-kondisional)
 - [Soal Latihan](#soal-latihan)
 
 # Control Flow

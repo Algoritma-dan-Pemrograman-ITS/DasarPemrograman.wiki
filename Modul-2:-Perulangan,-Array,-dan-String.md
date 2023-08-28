@@ -146,7 +146,7 @@ for (i = 1; i <= 10; ++i) {
 }
 ```
 
-# Break and Continue
+# Break dan Continue
 Keyword `break` dan `continue` digunakan untuk mengendalikan (kontrol) alur pada perulangan. Berikut penjelasannya.
 
 ## Break

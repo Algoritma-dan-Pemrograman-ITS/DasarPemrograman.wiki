@@ -1,6 +1,6 @@
 ## Daftar Isi
 
-- [IDE (Integrated Development Environment)](#ide-intregated-development-environment)
+- [IDE (Integrated Development Environment)](#ide-integrated-development-environment)
 
 - [Pengenalan Bahasa C](#pengenalan-bahasa-c)
 
@@ -225,7 +225,7 @@ Jika ingin mendeklarasikan lebih dari satu variabel dengan tipe yang sama, bisa 
 int x, y;
 ```
 
-## Pengisian Nilai Pada Variabel
+## Pengisian Nilai Variabel
 
 Setelah dideklarasikan, variabel dapat diisi oleh sebuah nilai. Untuk melakukannya, gunakan operator assignment (simbol `=`).
 

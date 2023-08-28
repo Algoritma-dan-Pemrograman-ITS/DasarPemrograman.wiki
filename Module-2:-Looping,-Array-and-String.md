@@ -4,7 +4,7 @@
     + [Do-While Loop](#do-while-loop)
     + [For Loop](#for-loop)
     + [Nested Loop](#nested-loop)
-- [Break and Continue](break-and-continue)
+- [Break and Continue](#break-and-continue)
 - [Infinite Loop](#infinite-loop)
 - [Array](#array)
     + [Array Introduction, Declaration, Initialization](#introduction-to-array)
@@ -292,7 +292,7 @@ int main ()
 
 }
 ```
-## Array Dimension
+## Array Dimensions
 
 ### One Dimensional Array
 

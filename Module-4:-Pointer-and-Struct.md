@@ -4,7 +4,7 @@
    + [Introduction to Pointer](#introduction-to-pointer)
    + [Double Pointer](#double-pointer)
    + [Pointer and Array](#pointer-and-array)
-   + [Pointer and Fungsi](#pointer-and-fungsi)
+   + [Pointer and Function](#pointer-and-function)
 - [Struct](#struct)
    + [Introduction to Struct](#introduction-to-struct)
    + [Struct Declaration](#struct-declaration)
@@ -223,7 +223,7 @@ int main()
 1 2 3 4 5
 ```
 
-## Pointer dan Functio
+## Pointer and Function
 
 In the previous module, we have learned that function can accept arguments as input. But we only have been passing variables to a function **by value**. There is another way to pass variables to functions.
 
@@ -364,7 +364,7 @@ struct Mahasiswa mhs2;
 
 The example above shows that there are two variables mhs1 and mhs2 of type struct `Mahasiswa`.
 
-### Access Struct Members
+### Accessing Struct Members
 
 How do we access the members of the struct variables that have been created? To access the members of a struct, use the dot operator (.) after the variable name.
 

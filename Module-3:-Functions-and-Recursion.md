@@ -1,5 +1,5 @@
 ## Table of Contents
-- [Functions](#function)
+- [Functions](#functions)
    + [Defining A Function](#defining-a-function)
    + [Function Prototypes](#function-prototypes)
    + [Function Parameters](#function-parameters)

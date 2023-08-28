@@ -147,7 +147,7 @@ Merge Sort and Quick Sort are the most commonly used sorting algorithms because 
 
 Between Merge Sort and Quick Sort, the use of Quick Sort is often preferred because Quick Sort is an **in-place sorting algorithm**, which means that it does not require additional memory in its implementation, unlike Merge Sort which requires additional memory with a size that is linear to the array that will be sorted.
 
-# Algoritma Searching
+# Searching Algorithms
 
 ## Linear Search
 

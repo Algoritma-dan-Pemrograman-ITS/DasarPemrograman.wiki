@@ -1,6 +1,6 @@
 ## Table of Contents
 
-- [IDE (Integrated Development Environment)](#ide-intregated-development-environment)
+- [IDE (Integrated Development Environment)](#ide-integrated-development-environment)
 
 - [Introduction to the C Language](#introduction-to-the-c-language)
 
@@ -19,9 +19,9 @@
     + [Introduction to Variables](#introduction-to-variables)
     + [Variable Declaration and Definition](#variable-declaration-and-definition)
     + [Assigning a Value](#assigning-a-value)
-    + [Initializing a Variable](#initializing-a-variable)
+    + [Variable Initialization](#variable-initialization)
 
-- [Constants and Literals](#sonstants-and-literals)
+- [Constants and Literals](#constants-and-literals)
 
     + [Constants and Literals](#constants-and-literals-1)
     + [Defining a Constant](#defining-a-constant)
@@ -44,7 +44,7 @@
     + [Increment and Decrement Operators](#increment-and-decrement-operators)
     + [Relational Operators](#relational-operators)
     + [Logical Operators](#logical-operators)
-    + [Combined Operators](#combined-operators)
+    + [Compound Operators](#compound-operators)
 
 # IDE (Integrated Development Environment)
 
