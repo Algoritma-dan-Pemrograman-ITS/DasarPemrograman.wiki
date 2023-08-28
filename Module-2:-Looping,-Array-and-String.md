@@ -234,7 +234,7 @@ data_type array_identifier[size] = {elem1, elem2, elem3, ....}
 
 As been said before, array is stored sequentially in a memory block. Accessing array elements can be done by writing the array identifier combined with a subscript operator `[]` containing the index of the element to be accessed.
 
-![akses_array](https://github.com/AlproITS/DP_modul-2/blob/master/img/Array_access.png)
+![akses_array](https://github.com/Algoritma-dan-Pemrograman-ITS/DP_modul-2/blob/master/img/Array_access.png)
 
 Array uses zero-based indexing, which means the first element in an array is addressed as the 0-th index (not the 1-st), and the last element is addressed as the (N-1)-th index (where N is the length of the array). The elements inside an array can be treated like a variable, we can assign a value to it, do arithmetic operations, etc.
 
@@ -312,7 +312,7 @@ int main()
 
 If illustrated, the above array will look like the picture below.
 
-![array-satu-dimens](https://github.com/AlproITS/DP_modul-2/blob/master/img/1D_Array.png)
+![array-satu-dimens](https://github.com/Algoritma-dan-Pemrograman-ITS/DP_modul-2/blob/master/img/1D_Array.png)
 
 ### Multidimensional Array
 
@@ -333,7 +333,7 @@ int main ()
 
 If illustrated, the form of a two dimensional array is similar to a matrix, with a row and a column.
 
-![array-dua-dimensi](https://github.com/AlproITS/DP_modul-2/blob/master/img/2D_Array.png)
+![array-dua-dimensi](https://github.com/Algoritma-dan-Pemrograman-ITS/DP_modul-2/blob/master/img/2D_Array.png)
 
 # String
 

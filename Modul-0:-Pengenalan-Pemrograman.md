@@ -614,7 +614,7 @@ Output
  
 Perhatikan ilustrasi di bawah.
  
-![a](https://github.com/AlproITS/DasarPemrograman/blob/master/img/pict_printf.png)
+![a](https://github.com/Algoritma-dan-Pemrograman-ITS/DasarPemrograman/blob/master/img/pict_printf.png)
 
 Dengan menyertakan format specifier dari tipe data yang bersesuaian, kita dapat mencetak nilai dari variabel tersebut. 
 + Fungsi `printf()` di atas mencetak string dengan nilai dua variabel (dua format specifier yang dipisahkan spasi).

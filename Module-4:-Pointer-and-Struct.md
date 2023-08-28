@@ -163,7 +163,7 @@ int main(void)
 
 We already know that an array is a collection of data arranged sequentially. Because they are arranged sequentially, the memory addresses of each element of the array are also arranged sequentially.
 
-![memory](https://github.com/AlproITS/DasarPemrograman/blob/master/img/memory.PNG)
+![memory](https://github.com/Algoritma-dan-Pemrograman-ITS/DasarPemrograman/blob/master/img/memory.PNG)
 
 How to find out the memory address of an array?
 
@@ -309,7 +309,7 @@ In C language, struct is a derived data type or it can be called as **user defin
 
 Example:
 
-<img src="https://github.com/AlproITS/DasarPemrograman/blob/master/img/struct.PNG" width="200px">
+<img src="https://github.com/Algoritma-dan-Pemrograman-ITS/DasarPemrograman/blob/master/img/struct.PNG" width="200px">
 
 Look at the picture above. **Mahasiswa** is an entity in which there are attributes, namely:
    + Nama

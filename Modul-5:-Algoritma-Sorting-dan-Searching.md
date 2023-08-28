@@ -25,7 +25,7 @@ Sifat algoritma Bubble Sort adalah sebagai berikut:
 3. Dalam algoritma Bubble Sort, meskipun deretan bilangan tersebut sudah terurut, proses _sorting_ akan tetap dilakukan.
 4. Tidak ada perbedaan cara yang berarti untuk teknik algoritma Bubble Sort _ascending_ dan _descending_.
 
-![bubble](https://github.com/AlproITS/DasarPemrograman/blob/master/img/bubblesort.PNG)
+![bubble](https://github.com/Algoritma-dan-Pemrograman-ITS/DasarPemrograman/blob/master/img/bubblesort.PNG)
 
 **Implementasi Bubble Sort**:
 ```c
@@ -59,7 +59,7 @@ Secara umum, langkah-langkah algoritma insertion sort adalah sebagai berikut.
 1. Ambil elemen dari array ke-i.
 2. Taruh di urutan sebelumnya ( arr[ …i-1] ) yang telah diurutkan di tempat yang sesuai.
 
-![insertion](https://github.com/AlproITS/DasarPemrograman/blob/master/img/insertionsort.PNG)
+![insertion](https://github.com/Algoritma-dan-Pemrograman-ITS/DasarPemrograman/blob/master/img/insertionsort.PNG)
 
 **Implementasi Insertion Sort**:
 ```c
@@ -98,7 +98,7 @@ If(R > L):
 
 Contoh alur rekursi untuk Merge Sort pada array dengan 8 elemen:
 
-![merge](https://github.com/AlproITS/DasarPemrograman/blob/master/img/mergesort.PNG)
+![merge](https://github.com/Algoritma-dan-Pemrograman-ITS/DasarPemrograman/blob/master/img/mergesort.PNG)
 
 Pada setiap tahap, akan dilakukan proses _merge_. Proses _merge_ dilakukan dengan mengurutkan secara naif dengan memanfaatkan fakta bahwa kedua array hasil partisi sudah terurut.
 
@@ -177,7 +177,7 @@ int linearSearch(int arr[], int n, int item) {
 
 Untuk menerapkan teknik ini, kita harus memastikan bahwa data yang kita punya memiliki properti monoton naik atau turun ([https://en.wikipedia.org/wiki/Monotonic_function](https://en.wikipedia.org/wiki/Monotonic_function)).
 
-![functions](https://github.com/AlproITS/DasarPemrograman/blob/master/img/functions.PNG)
+![functions](https://github.com/Algoritma-dan-Pemrograman-ITS/DasarPemrograman/blob/master/img/functions.PNG)
 
 > Gambar kiri dan tengah memiliki properti monoton serta gambar kanan tidak.
 
@@ -187,9 +187,9 @@ Ada array ukuran N (N <= 10^5), elemennya bisa sampai 10^9, arraynya sorted seca
 Ada Q query (Q <= 10^5). Tiap query dikasih angka K, jawab kalau K ada di array atau tidak.
 
 **Solusi**\
-![meme](https://github.com/AlproITS/DasarPemrograman/blob/master/img/meme-linser1.PNG)
-![meme](https://github.com/AlproITS/DasarPemrograman/blob/master/img/meme-linser2.PNG)
-![meme](https://github.com/AlproITS/DasarPemrograman/blob/master/img/meme-linser3.PNG)
+![meme](https://github.com/Algoritma-dan-Pemrograman-ITS/DasarPemrograman/blob/master/img/meme-linser1.PNG)
+![meme](https://github.com/Algoritma-dan-Pemrograman-ITS/DasarPemrograman/blob/master/img/meme-linser2.PNG)
+![meme](https://github.com/Algoritma-dan-Pemrograman-ITS/DasarPemrograman/blob/master/img/meme-linser3.PNG)
 
 Kata kunci: **Sorted**\
 Karena arraynya _sorted_, berarti array tersebut memiliki properti monoton.
@@ -223,7 +223,7 @@ Ada N segi empat berukuran a x b. Segi empatnya tidak dapat diputar. Tentukan uk
 
 Pengisian segi empat yang optimal adalah seperti berikut.
 
-![solusi](https://github.com/AlproITS/DasarPemrograman/blob/master/img/binser.PNG)
+![solusi](https://github.com/Algoritma-dan-Pemrograman-ITS/DasarPemrograman/blob/master/img/binser.PNG)
 
 Dengan begitu, kita dapat membuat sebuah fungsi sebagai berikut:
 

@@ -25,7 +25,7 @@ The properties of the Bubble Sort algorithm are as follows:
 3. In the Bubble Sort algorithm, even though the number sequence is already sorted, the sorting process will still be carried out.
 4. There is no significant difference between ascending and descending Bubble Sort algorithms.
 
-![bubble](https://github.com/AlproITS/DasarPemrograman/blob/master/img/bubblesort.PNG)
+![bubble](https://github.com/Algoritma-dan-Pemrograman-ITS/DasarPemrograman/blob/master/img/bubblesort.PNG)
 
 **Bubble Sort implementation**:
 ```c
@@ -59,7 +59,7 @@ In general, the Insertion Sort algorithm steps are as follows.
 1. Get elements from the ith array.
 2. Put in the previous sequence (arr [… i-1]) that has been sorted in the appropriate place.
 
-![insertion](https://github.com/AlproITS/DasarPemrograman/blob/master/img/insertionsort.PNG)
+![insertion](https://github.com/Algoritma-dan-Pemrograman-ITS/DasarPemrograman/blob/master/img/insertionsort.PNG)
 
 **Insertion Sort implementation**:
 ```c
@@ -98,7 +98,7 @@ If(R > L):
 
 Example of a recursion flow for Merge Sort on an 8-element array:
 
-![merge](https://github.com/AlproITS/DasarPemrograman/blob/master/img/mergesort.PNG)
+![merge](https://github.com/Algoritma-dan-Pemrograman-ITS/DasarPemrograman/blob/master/img/mergesort.PNG)
 
 At each stage, a merge process will be carried out. The merge process is done by sorting naively by taking advantage of the fact that the two partitioned arrays are already sorted.
 
@@ -176,7 +176,7 @@ int linearSearch(int arr[], int n, int item) {
 
 In order to apply this technique, we have to make sure that our data has a monotonous up or down property ([https://en.wikipedia.org/wiki/Monotonic_function](https://en.wikipedia.org/wiki/Monotonic_function)).
 
-![functions](https://github.com/AlproITS/DasarPemrograman/blob/master/img/functions.PNG)
+![functions](https://github.com/Algoritma-dan-Pemrograman-ITS/DasarPemrograman/blob/master/img/functions.PNG)
 
 > Gambar kiri dan tengah memiliki properti monoton serta gambar kanan tidak.
 
@@ -186,9 +186,9 @@ There is an array of size N (N <= 10 ^ 5), the elements can be up to 10 ^ 9, the
 There is a Q query (Q <= 10 ^ 5). Each query is given the number K, answer if K is in the array or not.
 
 **Solution**\
-![meme](https://github.com/AlproITS/DasarPemrograman/blob/master/img/meme-linser1.PNG)
-![meme](https://github.com/AlproITS/DasarPemrograman/blob/master/img/meme-linser2.PNG)
-![meme](https://github.com/AlproITS/DasarPemrograman/blob/master/img/meme-linser3.PNG)
+![meme](https://github.com/Algoritma-dan-Pemrograman-ITS/DasarPemrograman/blob/master/img/meme-linser1.PNG)
+![meme](https://github.com/Algoritma-dan-Pemrograman-ITS/DasarPemrograman/blob/master/img/meme-linser2.PNG)
+![meme](https://github.com/Algoritma-dan-Pemrograman-ITS/DasarPemrograman/blob/master/img/meme-linser3.PNG)
 
 Keyword: **Sorted**\
 Since the array is sorted, it means that it has a monotonous property.
@@ -222,7 +222,7 @@ There are N squares of size a x b. The rectangle cannot be rotated. Determine th
 
 The optimal filling of the rectangle is as follows.
 
-![solusi](https://github.com/AlproITS/DasarPemrograman/blob/master/img/binser.PNG)
+![solusi](https://github.com/Algoritma-dan-Pemrograman-ITS/DasarPemrograman/blob/master/img/binser.PNG)
 
 That way, we can create a function as follows:
 
