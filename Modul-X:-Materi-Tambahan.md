@@ -2,11 +2,11 @@
 
 - [Operator Bitwise](#operator-bitwise)
 - [Operator sizeof](#operator-sizeof)
-- [Operator Address-of](#operator-address-of)
-- [Operator Dereference](#operator-dereference)
-- [Operator Kondisional](#operator-kondisional)
-- [Operator Koma](#operator-koma)
-- [Operator Subscript](#operator-subscript)
+- [Operator Address-of](#operator-address-of-)
+- [Operator Dereference](#operator-dereference-)
+- [Operator Kondisional](#operator-kondisional--)
+- [Operator Koma](#operator-koma-)
+- [Operator Subscript](#operator-subscript-)
 
 # Operator Bitwise
 

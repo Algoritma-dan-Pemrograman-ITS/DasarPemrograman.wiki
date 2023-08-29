@@ -6,7 +6,7 @@
     + [If-Else](#if-else-statement)
     + [If-Else if](#if-else-if-statement)
     + [Switch-Case](#switch-case-branching)
-    + [Conditional Operator ( ? : )](#conditional-operator)
+    + [Conditional Operator ( ? : )](#conditional-operator--)
 - [Exercises](#exercises)
 
 # Control Flow
