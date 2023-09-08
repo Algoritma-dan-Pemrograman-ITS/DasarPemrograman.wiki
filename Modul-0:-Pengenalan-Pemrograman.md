@@ -1,50 +1,56 @@
 ## Daftar Isi
 
 - [IDE (Integrated Development Environment)](#ide-integrated-development-environment)
-
 - [Pengenalan Bahasa C](#pengenalan-bahasa-c)
-
-    + [Statement](#statement)
-    + [Program "Hello, world."](#program-hello-world)
-    + [Struktur Program](#struktur-program)
-    + [Komentar](#komentar)
-
+  - [Statement](#statement)
+  - [Program "Hello, world."](#program-hello-world)
+  - [Struktur Program](#struktur-program)
+    - [Header File](#header-file)
+    - [Fungsi `main()`](#fungsi-main)
+    - [Whitespace](#whitespace)
+    - [Statement](#statement-1)
+  - [Komentar](#komentar)
+    - [Komentar Single-Line](#komentar-single-line)
+    - [Komentar Multi-Line](#komentar-multi-line)
 - [Keyword dan Identifier](#keyword-dan-identifier)
-
-    + [Keyword](#keyword)
-    + [Identifier](#identifier)
-
+  - [Keyword](#keyword)
+  - [Identifier](#identifier)
 - [Variabel](#variabel)
-
-    + [Pengenalan Variabel](#pengenalan-variabel)
-    + [Deklarasi dan Definisi Variabel](#deklarasi-dan-definisi-variabel)
-    + [Pengisian Nilai Variabel](#pengisian-nilai-variabel)
-    + [Inisialisasi Variabel](#inisialisasi-variabel)
-
+  - [Pengenalan Variabel](#pengenalan-variabel)
+  - [Deklarasi dan Definisi Variabel](#deklarasi-dan-definisi-variabel)
+  - [Pengisian Nilai Variabel](#pengisian-nilai-variabel)
+  - [Inisialisasi Variabel](#inisialisasi-variabel)
 - [Konstanta dan Literal](#konstanta-dan-literal)
-
-    + [Konstanta dan Literal](#konstanta-dan-literal-1)
-    + [Mendefinisikan Konstanta](#mendefinisikan-konstanta)
-
+  - [Konstanta dan Literal](#konstanta-dan-literal-1)
+    - [Bilangan Bulat](#bilangan-bulat)
+    - [Bilangan Real (floating)](#bilangan-real-floating)
+    - [Karakter](#karakter)
+    - [String](#string)
+  - [Mendefinisikan Konstanta](#mendefinisikan-konstanta)
+    - [Mendefinisikan Variabel Konstan](#mendefinisikan-variabel-konstan)
+    - [Menggunakan #define](#menggunakan-define)
 - [Tipe Data Dasar](#tipe-data-dasar)
-
-    + [Tipe Bilangan Bulat (integer)](#tipe-bilangan-bulat-integer)
-    + [Tipe Bilangan Real (floating)](#tipe-bilangan-real-floating)
-    + [Tipe Karakter](#tipe-karakter)
-
+  - [Tipe Bilangan Bulat (integer)](#tipe-bilangan-bulat-integer)
+  - [Tipe Bilangan Real (floating)](#tipe-bilangan-real-floating)
+  - [Tipe Karakter](#tipe-karakter)
 - [Input dan Output Dasar](#input-dan-output-dasar)
-
-    + [Output Dasar](#output-dasar)
-    + [Input Dasar](#input-dasar)
-
+  - [Output Dasar](#output-dasar)
+    - [Fungsi `printf()`](#fungsi-printf)
+    - [Output Dengan Format Specifier](#output-dengan-format-specifier)
+  - [Input Dasar](#input-dasar)
+    - [Fungsi `scanf()`](#fungsi-scanf)
 - [Operator](#operator)
-
-    + [Operator Assignment](#operator-assignment)
-    + [Operator Aritmatika](#operator-aritmatika)
-    + [Operator Increment dan Decrement](#operator-increment-dan-decrement)
-    + [Operator Relasional](#operator-relasional)
-    + [Operator Logika](#operator-logika)
-    + [Operator Gabungan](#operator-gabungan)
+  - [Operator Assignment](#operator-assignment)
+  - [Operator Aritmatika](#operator-aritmatika)
+  - [Operator Increment dan Decrement](#operator-increment-dan-decrement)
+  - [Operator Relasional](#operator-relasional)
+  - [Operator Logika](#operator-logika)
+  - [Operator Gabungan](#operator-gabungan)
+- [Soal Latihan](#soal-latihan)
+  - [Soal 1](#soal-1)
+  - [Soal 2](#soal-2)
+  - [Soal 3](#soal-3)
+  - [Soal 4](#soal-4)
 
 # IDE (Integrated Development Environment)
 
@@ -801,5 +807,115 @@ d = ((b != b) || (b > c)) && (c == a);   // 1 (TRUE)
 | <<=	   | `a <<= b` |	`a = a << b`     |
 
 _Operator lain yang belum ter-cover pada modul ini akan dibahas pada modul-modul selanjutnya._
+
+[< Kembali ke Daftar Isi](#daftar-isi)
+
+# Soal Latihan
+
+## Soal 1
+
+Rosy lupa saat ini dia umur berapa, dia hanya ingat tahun lahirnya dan tahun saat ini. Bantulah Rosy untuk menghitung umur dia!
+
+**Sample Input 1**
+```
+2002 2023
+```
+**Sample Output 1**
+```
+21
+```
+
+**Sample Input 2**
+```
+1999 2022
+```
+**Sample Output 2**
+```
+23
+```
+
+## Soal 2
+
+Ghifari memiliki pizza yang sudah dia potong menjadi **P** bagian. Tiba-tiba **N** teman Ghifari datang dan meminta pizza miliknya. Karena baik hati, Ghifari ingin membagikan potongan-potongan pizza tersebut sama rata kepada semua temannya, kemudian potongan-potongan yang tersisa akan dimakan oleh Ghifari. Bantulah Ghifari untuk menentukan berapa potongan pizza yang didapatkan masing-masing temannya dan berapa yang dia makan sendiri!
+
+**Sample Input 1**
+```
+11 3
+```
+**Sample Output 1**
+```
+Teman-teman mendapatkan 3 potong :)
+Ghifari mendapatkan 2 potong :(
+```
+
+**Sample Input 2**
+```
+18 5
+```
+**Sample Output 2**
+```
+Teman-teman mendapatkan 3 potong :)
+Ghifari mendapatkan 3 potong :(
+```
+
+**Sample Input 3**
+```
+16 4
+```
+**Sample Output 3**
+```
+Teman-teman mendapatkan 4 potong :)
+Ghifari mendapatkan 0 potong :(
+```
+
+Catatan: Pada soal ini, nilai input **P** selalu lebih besar dari **N**.
+
+## Soal 3
+
+Buatlah program yang dapat menghitung $\large \frac{a+b}{c}$ dengan 2 angka di belakang koma!
+
+**Sample Input 1**
+```
+5 6 3
+```
+**Sample Output 1**
+```
+3.67
+```
+
+**Sample Input 2**
+```
+9 7 4
+```
+**Sample Output 2**
+```
+4.00
+```
+
+Catatan: **a**, **b**, dan **c** adalah bilangan bulat.
+
+## Soal 4
+
+Buatlah program yang dapat menghitung jumlah dan rata-rata (1 angka di belakang koma) dari **A**, **B**, **C**, **D**, dan **E**!
+
+**Sample Input 1**
+```
+6 9 4 20 7
+```
+**Sample Output 1**
+```
+46 9.2
+```
+
+**Sample Input 2**
+```
+7 2 3 8 5
+```
+**Sample Output 2**
+```
+25 5.0
+```
+
+Catatan: **A**, **B**, **C**, **D**, dan **E** adalah bilangan bulat.
 
 [< Kembali ke Daftar Isi](#daftar-isi)
