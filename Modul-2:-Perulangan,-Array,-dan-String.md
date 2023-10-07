@@ -236,7 +236,7 @@ tipe_data identifier_array[size] = {elem1, elem2, elem3, ....}
 
 Seperti yang telah dijelaskan sebelumnya, array disimpan secara sekuensial (pada blok memori secara berurutan). Lalu bagaimana kita mengakses tiap elemennya? Pengaksesan elemen pada array dilakukan dengan menuliskan _identifier_ array-nya lalu digabung dengan menggunakan operator subscript `[]` dengan menyertakan indeks didalamnya.
 
-![akses_array](img/Array_access.png)
+![akses_array](https://github.com/Algoritma-dan-Pemrograman-ITS/DasarPemrograman/blob/master/img/Array_access.png?raw=true)
 
 Indeks pada array menggunakan _zero-based index_, yang artinya elemen pertama pada array ditunjukkan oleh indeks ke 0 (bukan ke 1) dan elemen terakhir ditunjukkan oleh indeks ke N-1 (misal N adalah panjang array).
 Elemen-elemen pada array dapat diperlakukan sama seperti halnya variabel. Kita dapat melakukan assignment, operasi aritmatika, dan lain-lain.
