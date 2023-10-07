@@ -293,7 +293,7 @@ int main ()
 	}
 
 	for(i = 0; i < 5; i++) {
-		prinf("Bilangan ke-%d adalah %d\n", i+1, a[i]; // Output array
+		printf("Bilangan ke-%d adalah %d\n", i+1, a[i]; // Output array
 	}
 
 	return 0;
