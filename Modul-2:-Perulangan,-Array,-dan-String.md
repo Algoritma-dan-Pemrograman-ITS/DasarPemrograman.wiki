@@ -683,5 +683,5 @@ VariabEl_Satu
 **Sample Output 2**
 
 ```
-variabElSatu
+variabelSatu
 ```
