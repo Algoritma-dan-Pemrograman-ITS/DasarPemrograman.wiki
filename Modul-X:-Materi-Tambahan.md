@@ -135,4 +135,8 @@ int var1, var2, var3;
 
 Penggunaan paling umum operator ini adalah untuk melakukan pengaksesan terhadap elemen suatu array (akan dibahas pada modul array).
 
+# Tips Debugging
+
+[https://usaco.guide/general/debugging-checklist](https://usaco.guide/general/debugging-checklist)
+
 [< Kembali ke Daftar Isi](#daftar-isi)
