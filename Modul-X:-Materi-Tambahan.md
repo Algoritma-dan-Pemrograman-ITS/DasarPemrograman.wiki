@@ -7,6 +7,7 @@
 - [Operator Kondisional](#operator-kondisional--)
 - [Operator Koma](#operator-koma-)
 - [Operator Subscript](#operator-subscript-)
+- [Tips Debugging](#tips-debugging)
 
 # Operator Bitwise
 
