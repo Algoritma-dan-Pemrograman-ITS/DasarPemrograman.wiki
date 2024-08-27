@@ -653,14 +653,20 @@ Operator logika pada umumnya digunakan bersamaan dengan operator relasional untu
 
 Contoh:
 
-```c
-int a, b, c, d;  
-a = 11;  
-b = 24;  
-c = 11;  
-d = ((a == c) && (b > a));               // 1 (TRUE)  
-d = ((a >= b) || (a < c));               // 0 (FALSE)  
-d = ((b != b) || (b > c)) && (c == a);   // 1 (TRUE) 
+```python
+a = 11
+b = 24
+c = 11
+
+d = ((a == c) and (b > a))              
+print(d)  # Output: True
+
+d = ((a >= b) or (a < c))                
+print(d)  # Output: False
+
+d = ((b != b) or (b > c)) and (c == a)  
+print(d)  # Output: True
+
 ```
 
 ## Operator Bitwise
