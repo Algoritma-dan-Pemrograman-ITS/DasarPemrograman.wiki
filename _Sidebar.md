@@ -23,7 +23,7 @@
 - **[Modul 1: Percabangan](https://github.com/Algoritma-dan-Pemrograman-ITS/DasarPemrograman/wiki/Modul-1:-Percabangan-Python)**
 - **[Modul 2: Perulangan, List, String](https://github.com/Algoritma-dan-Pemrograman-ITS/DasarPemrograman/wiki/Modul-2:-Perulangan,-List,-dan-String)**
 - **[Modul 3: Fungsi dan Rekursi](https://github.com/Algoritma-dan-Pemrograman-ITS/DasarPemrograman/wiki/Modul-3:-Fungsi-dan-Rekursi-Python)**
-- **[Modul 4: Algoritma Sorting dan Searching](https://github.com/Algoritma-dan-Pemrograman-ITS/DasarPemrograman/wiki/Modul-5:-Algoritma-Sorting-dan-Searching-Python)**
+- **[Modul 4: Algoritma Sorting dan Searching](https://github.com/Algoritma-dan-Pemrograman-ITS/DasarPemrograman/wiki/Modul-4:-Algoritma-Sorting-dan-Searching-Python)**
 <!---
 **Modul 1**
 - [Percabangan]
