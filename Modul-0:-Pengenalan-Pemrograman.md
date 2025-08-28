@@ -1,6 +1,6 @@
 ## Daftar Isi
 
-- [IDE (Integrated Development Environment)](#ide-integrated-development-environment)
+- [Source Code Editor](#source-code-editor)
 - [Pengenalan Bahasa C](#pengenalan-bahasa-c)
   - [Statement](#statement)
   - [Program "Hello, world."](#program-hello-world)
@@ -52,12 +52,35 @@
   - [Soal 3](#soal-3)
   - [Soal 4](#soal-4)
 
-# IDE (Integrated Development Environment)
+# Source Code Editor
 
-Sebelum memulai menulis kode (atau *ngoding*), kita membutuhkan IDE untuk menyederhanakan proses pengkodean. Apa itu IDE? Sederhananya, IDE atau Intregated Development Environment adalah aplikasi editor kode yang menyertakan compiler. Berikut ini adalah daftar aplikasi IDE bahasa C yang dapat digunakan.
+Sebelum memulai menulis kode (atau *ngoding*), kita membutuhkan aplikasi sebagai tempat untuk menulis kode. Berikut adalah daftar aplikasi yang dapat kalian gunakan.
+
+- [VSCode (recommended)](https://code.visualstudio.com/download)
+- [Sublime Text](https://www.sublimetext.com)
+
+Untuk mendapatkan fitur language server untuk VSCode, kalian dapat mengikuti petunjuk dari link [ini](https://code.visualstudio.com/docs/languages/cpp). Setelah menginstall C/C++ extension di VSCode, perlu dulu menginstall compiler gcc menggunakan [MingW installer](https://sourceforge.net/projects/mingw/).
+
+Setelah mengdownload MingW installer, dapat diikuti prosesnya. Pada saat menu memilih package, pilih base dan gcc-g++. Di atas kiri dari program, buka installation dan pilih Apply Changes, lalu tunggu hingga instalasi selesai.
+
+Untuk verifikasi jika compiler berhasil diinstall, buka terminal lewat Windows + R, isi cmd untuk membuka terminal, lalu jalankan
+
+```bash
+gcc --version
+```
+
+Jika mengeluarkan error, maka perlu ditambah alamat directory dari compiler ke dalam PATH komputer kamu. Berikut adalah langkah-langkah untuk memasukkan ke PATH.
+
+- Tekan Windows dan cari `Edit environment variables for your account`.
+- Di dalam `User variables`, edit variabel `Path`.
+- Pilih `New` dan tambahkan destinasi directory folder MingW yang sudah kamu install. Jika kamu tidak mengubah directory tujuannya di installer, maka isi `C:\MingW\bin`. Jika diubah, maka tambahkan `\bin` setelah directory yang kamu ganti.
+
+Untuk mengikuti praktikum, kalian bisa menginstall IDE. Apa itu IDE? Sederhananya, IDE atau Intregated Development Environment adalah aplikasi editor kode yang menyertakan compiler. Berikut adalah salah satu IDE yang bisa kalian pilih.
 
 - [DevC++](https://www.bloodshed.net/download.html)
 - [CodeBlocks](http://www.codeblocks.org/downloads)
+
+Untuk Linux dan MacOS, bisa menggunakan CodeBlocks saja.
 
 # Pengenalan Bahasa C
 
