@@ -1,18 +1,37 @@
 ## Daftar Isi
 - [Perulangan](#perulangan)
-    + [Perulangan While](#perulangan-while)
-    + [Perulangan Do-While](#perulangan-do-while)
-    + [Perulangan For](#perulangan-for)
-    + [Perulangan Bersarang](#perulanganpercabangan-bersarang-nested)
+  - [Perulangan While](#perulangan-while)
+    - [End of File (EOF)](#end-of-file-eof)
+  - [Perulangan Do-While](#perulangan-do-while)
+  - [Perulangan For](#perulangan-for)
+  - [Perulangan/Percabangan Bersarang (Nested)](#perulanganpercabangan-bersarang-nested)
 - [Break dan Continue](#break-dan-continue)
+  - [Break](#break)
+  - [Continue](#continue)
 - [Infinite Loop](#infinite-loop)
 - [Array](#array)
-    + [Pengenalan, Deklarasi, Inisialisasi Array](#pengenalan-array)
-    + [Mengakses Array](#mengakses-array)
-    + [Dimensi Array](#dimensi-array)
+  - [Pengenalan Array](#pengenalan-array)
+  - [Deklarasi Array](#deklarasi-array)
+  - [Inisialisasi Array](#inisialisasi-array)
+  - [Mengakses Array](#mengakses-array)
+  - [Dimensi Array](#dimensi-array)
+    - [Array Satu Dimensi](#array-satu-dimensi)
+    - [Array Multidimensi](#array-multidimensi)
 - [String](#string)
-    + [Pengenalan dan Representasi String](#pengenalan-string)
-    + [Fungsi-Fungsi String](#fungsi-fungsi-string)
+  - [Pengenalan String](#pengenalan-string)
+  - [Representasi String](#representasi-string)
+  - [Fungsi-Fungsi String](#fungsi-fungsi-string)
+    - [Fungsi `strcpy`](#fungsi-strcpy)
+    - [Fungsi `strcat`](#fungsi-strcat)
+    - [Fungsi `strcmp`](#fungsi-strcmp)
+    - [Fungsi `strlen`](#fungsi-strlen)
+- [Latihan Soal](#latihan-soal)
+    - [Soal 1](#soal-1)
+    - [Soal 2](#soal-2)
+    - [Soal 3](#soal-3)
+    - [Soal 4](#soal-4)
+    - [Soal 5](#soal-5)
+    - [Soal 6](#soal-6)
 
 # Perulangan
 
@@ -58,6 +77,19 @@ Sehingga pada contoh di atas:
 - Setelah melakukan print hello world, **variabel `i`** akan di increment, dan kembali ke statement `while` untuk memeriksa apakah **`i`** masih kurang dari 10 setelah di-increment
 - Karena setelah **`i`** di-increment nilainya masih 1 dan kurang dari 10, maka `while` akan dijalankan lagi hingga **`i`** bernilai 10 yang berarti tidak memenuhi kondisi `while`.
 
+### End of File (EOF)
+EOF (End of File) adalah konstanta yang menandai akhir dari sebuah file atau input. Dalam bahasa C, EOF sering digunakan bersama fungsi input (seperti scanf atau getchar) di dalam perulangan while untuk membaca data secara terus-menerus sampai tidak ada input lagi. Contoh program berikut menggunakan scanf dengan kondisi != EOF untuk membaca angka sampai pengguna menekan Ctrl+D:
+```c
+#include <stdio.h>
+
+int main (){
+    int a;
+    printf("---Tekan Ctrl+D untuk keluar---\n");
+    while(scanf("%d", &a) != EOF){
+        printf("Angka yang anda tekan: %d\n", a);
+    }
+}
+```
 ## Perulangan Do-While
 
 Sintaks dari perulangan `do – while` adalah sebagai berikut.
