@@ -560,7 +560,7 @@ int main () {
 
 ### Exercise 1
 
-Create a program that prints the word `Odd` for every input that is an odd number, and `Even` for every input that is an even number.
+Create a program that prints the word `Ganjil` for every input that is an odd number, and `Genap` for every input that is an even number.
 
 **Sample Input**
 
@@ -571,7 +571,7 @@ Create a program that prints the word `Odd` for every input that is an odd numbe
 **Sample Output**
 
 ```
-Odd
+Ganjil
 ```
 
 ### Exercise 2
