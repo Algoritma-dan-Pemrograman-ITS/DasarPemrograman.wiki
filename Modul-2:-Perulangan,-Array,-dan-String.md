@@ -451,11 +451,40 @@ int main () {
 		
 		printf("-- %s\n", arr);
 	}
-  return 0;
+        return 0;
 
 }
 ```
 String yang dibaca dengan mengunakan `scanf` atau `gets` akan secara otomatis memiliki null character di akhir.
+
+Untuk mendapatkan string yang mengandung spasi, dapat digunakan format berikut:
+```c
+#include <stdio.h>
+
+int main () {
+    char arr[100];
+    scanf("%[^\n]s", arr);
+    printf("%s\n", arr);
+
+    return 0;
+}
+```
+
+`[^\n]` pada `scanf` berarti input tidak akan berhenti sampai menerima enter dan akan menerima whitespace juga. Format ini juga dapat digunakan ke `%c`.
+
+```c
+#include <stdio.h>
+
+int main () {
+    char arr[100];
+    for (int i = 0; i < 100; i++) {
+         scanf("%[^\n]c", &arr[i]);
+    }
+    printf("%s\n", arr);
+
+    return 0;
+}
+```
 
 ## Fungsi-Fungsi String
 
