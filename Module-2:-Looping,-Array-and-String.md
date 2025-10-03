@@ -412,6 +412,36 @@ int main () {
 ```
 A string that is read using `scanf` or `gets` will automatically has a null character at its end.
 
+To get a string that contains space bar in between, can use following format:
+```c
+#include <stdio.h>
+
+int main () {
+    char arr[100];
+    scanf("%[^\n]s", arr);
+    printf("%s\n", arr);
+
+    return 0;
+}
+```
+
+`[^\n]` in `scanf` meaning inputting will not stop until it receives enter, so it is capable of accepting whitespaces. You can also apply this format to single character input `%c`.
+
+```c
+#include <stdio.h>
+
+int main () {
+    char arr[100];
+    for (int i = 0; i < 100; i++) {
+         scanf("%[^\n]c", &arr[i]);
+    }
+    printf("%s\n", arr);
+
+    return 0;
+}
+```
+
+
 ##  String Functions
 
 In C, there is a library that's made to accommodate users in string processing. That library is stored in the header file `<string.h>`. Thus, to access that library we need to add a preprocessor:
