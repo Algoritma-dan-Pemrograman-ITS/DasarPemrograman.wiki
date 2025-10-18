@@ -1,17 +1,34 @@
 ## Table of Contents
 - [Pointer](#pointer)
-   + [Memory Address](#memory-address)
-   + [Introduction to Pointer](#introduction-to-pointer)
-   + [Double Pointer](#double-pointer)
-   + [Pointer and Array](#pointer-and-array)
-   + [Pointer and Function](#pointer-and-function)
+  - [Memory Address](#memory-address)
+    - [Address-Of Operator (\&)](#address-of-operator-)
+  - [Introduction to Pointer](#introduction-to-pointer)
+    - [Pointer Variable Declaration](#pointer-variable-declaration)
+    - [Pointer Variable Initialization](#pointer-variable-initialization)
+    - [Pointer Variable Assignment](#pointer-variable-assignment)
+    - [Dereference Operator (\*)](#dereference-operator-)
+  - [Double Pointer](#double-pointer)
+  - [Pointer and Array](#pointer-and-array)
+  - [Pointer and Function](#pointer-and-function)
+    - [Pass by Value](#pass-by-value)
+    - [Pass by Address/Reference](#pass-by-addressreference)
 - [Struct](#struct)
-   + [Introduction to Struct](#introduction-to-struct)
-   + [Struct Declaration](#struct-declaration)
-   + [Struct Variables](#struct-variables)
-   + [Accessing Struct Members](#accessing-struct-members)
-   + [Array of Struct](#array-of-struct)
+  - [Introduction to Struct](#introduction-to-struct)
+    - [Struct Declaration](#struct-declaration)
+    - [Struct Variables](#struct-variables)
+    - [Accessing Struct Members](#accessing-struct-members)
+    - [Array of Struct](#array-of-struct)
+- [Memory Management](#memory-management)
+  - [Memory layout in C](#memory-layout-in-c)
+  - [Static Memory vs Dynamic Memory](#static-memory-vs-dynamic-memory)
+  - [Dynamic Memory Usage](#dynamic-memory-usage)
+    - [Difference between malloc and calloc](#difference-between-malloc-and-calloc)
+  - [Using Dynamic Memory in C](#using-dynamic-memory-in-c)
+  - [Common Pitfalls](#common-pitfalls)
 - [Exercises](#exercises)
+  - [Exercise 1](#exercise-1)
+  - [Exercise 2](#exercise-2)
+  - [Exercise 3](#exercise-3)
 
 ***
 
@@ -442,6 +459,181 @@ int main()
 }
 ```
 
+# Memory Management
+## Memory layout in C
+In a C program, memory location is divided into several segments, namely:
+1. Code/Text Segment: stores the program code (instructions).
+2. Data Segment: stores global and static variables that are initialized.
+3. BSS Segment: stores global and static variables that are uninitialized.
+4. Heap Segment: stores dynamically allocated memory during program execution.
+5. Stack Segment: stores local variables and function call information.
+
+![memory_layout](https://github.com/user-attachments/assets/a1f1678f-8b3d-40c6-8a6a-342581c38c29)
+
+In our previous modules, whenever we declare a variable, it's usually stored in the stack segment or the data/BSS segment, while all of our code is stored in the code/text segment.
+
+```c
+#include <stdio.h>
+
+int a = 10; // 'a' is stored in the data segment
+char b; // 'b' is stored in the BSS segment
+
+void function() {
+    static int c = 20; // 'c' is stored in the data segment
+    
+    static char d; // 'd' is stored in the BSS segment
+
+    int e; // 'e' is stored in the stack segment
+
+    long long int f[1000] = {0}; // 'f' is stored in the stack segment
+}
+
+// All of this instructions are stored in the code/text segment
+```
+
+## Static Memory vs Dynamic Memory
+Notice how the heap segment is not mentioned in the code above, it is because the heap segment is exclusively used for when we explicitly allocate memory during program execution. This is known as __dynamic memory allocation__.
+
+Dynamic memory differs from static memory allocation in many ways, such as:
+| Aspect            | Static Memory Allocation                                    | Dynamic Memory Allocation                                      |
+| ----------------- | ----------------------------------------------------------- | -------------------------------------------------------------- |
+| Speed             | Generally faster                                            | Generally slower                                               |
+| Size Limitations  | Limited by initialized stack size (usually smaller)         | Limited by system memory (usually larger)                      |
+| Memory Size       | Fixed at compile time (i.e. before the program is executed) | Can be adjusted at runtime (i.e. while the program is running) |
+| Memory Lifetime   | Automatically managed by the compiler                       | Must be manually managed by the programmer                     |
+| Memory Allocation | Done automatically when variables are declared              | Done explicitly through library functions                      |
+| Security          | Less prone to memory leaks                                  | More prone to memory leaks if not managed properly             |
+
+## Dynamic Memory Usage
+Dynamic memory allocation is done using functions provided in the `stdlib.h` library, namely:
+
+| Function                              | Description                                                                                                                                                                                                                                                            | Return Value                                                               |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `malloc(size_t size)`                 | Allocates a block of memory the size of `size` The content of the allocated memory may contain garbage values.                                                                                                                                                         | Pointer to the allocated memory block or `NULL` if the allocation fails.   |
+| `calloc(size_t num, size_t size)`     | Allocates memory for an array of `num` elements, each of them `size` bytes long, and initializes all bytes in the allocated storage to zero.                                                                                                                           | Pointer to the allocated memory block or `NULL` if the allocation fails.   |
+| `realloc(void *ptr, size_t new_size)` | Changes the size of the memory block pointed to by `ptr` to `new_size` bytes. The content will be unchanged in the range from the start of the region up to the minimum of the old and new sizes. If the new size is larger, the added memory will not be initialized. | Pointer to the reallocated memory block or `NULL` if the allocation fails. |
+| `free(void *ptr)`                     | Deallocates the memory previously allocated by a call to `malloc`, `calloc`, or `realloc`. This function does not return a value.                                                                                                                                      | None                                                                       |
+
+### Difference between malloc and calloc
+Both `malloc` and `calloc` can be used interchangeably to allocate memory. However, there are some key differences between the two functions : 
+```markdown
+When initializing memory, malloc only allocates memory without clearing previous data, meaning that the allocated memory may contain garbage values.
+
+When initializing memory, calloc allocates memory and purposely initializes all bytes to zero.
+```
+From a naïve perspective, calloc should always be preferred over malloc, since it guarantees that the allocated memory is initialized to zero. However, calloc is generally **slower** than malloc due to the additional step of initializing memory.
+
+## Using Dynamic Memory in C
+A proper use of dynamic memory allocation in C involves the following steps:
+1. Include the `stdlib.h` library.
+2. Allocate memory using `malloc` or `calloc`.
+3. Use the allocated memory.
+   1. Resize the allocated memory using `realloc` if necessary.
+4. Free the allocated memory using `free` to avoid memory leaks.
+
+A simple example of using dynamic memory allocation in C:
+```c
+#include <stdio.h>
+#include <stdlib.h> // Step 1: Include the stdlib.h library
+
+int main() {
+    // Step 2: Allocate memory for an array of 5 integers
+    int* a = (int*) malloc(5 * sizeof(int));
+    char* b = (char*) calloc(10, sizeof(char));
+    if (a == NULL) {
+        printf("Memory allocation failed\n");
+        return 1; // Exit if memory allocation fails
+        // Return 1 indicates an error occurred
+    }
+    if (b == NULL) {
+        printf("Memory allocation failed\n");
+        free(a); // Free previously allocated memory before exiting
+        return 1; // Exit if any of the memory allocation fails
+    }
+    // Note: it is good practice to never check both pointers in the same if statement
+    // the reason will be explained in the Common Pitfalls section
+
+    // Step 3: Use the allocated memory
+    for (int i = 0; i < 5; i++) {
+        a[i] = i + 1;
+    }
+
+    for (int i = 0; i < 5; i++) {
+        printf("%d ", a[i]);
+    }
+    
+    // Step 4: Free the allocated memory
+    free(a);
+    return 0;
+}
+```
+## Common Pitfalls
+When using dynamic memory allocation, there are several common pitfalls that every programmer should be aware of:
+1. **Memory Leaks**: memory leaks are memory segments that are no longer needed but are not released back to the system. This can lead to increased memory usage as the program may end but the memory is still allocated/in use, leading to parts of the whole memory being unusable. Always ensure that every `malloc`, `calloc`, or `realloc` call has a corresponding `free` call.
+```c
+int main() {
+    int* a = (int*)malloc(5 * sizeof(int));
+    int* b = (int*)malloc(10 * sizeof(int));
+    if (a == NULL || b == NULL) { // Incorrect check
+        printf("Memory allocation failed\n");
+        
+        // In this situation, which memory should be freed?
+        // our program should be able to allocate memory for both a and b
+        // but if one of them fails, we don't know which one is failing
+        free(a); 
+        free(b); 
+        return 1; 
+    }
+    // Missing free(a); leads to memory leak
+    return 0;
+}
+```
+2. **Dangling Pointers**: Accessing memory that has already been freed can lead to undefined behavior. Undefined behaviours may cause unpredictable results, crashes, or security vulnerabilities. Always set pointers to `NULL` after freeing them to avoid dangling pointers.
+```c
+int main() {
+    int* a = (int*)malloc(5 * sizeof(int));
+    // ... some operations on 'a'
+    free(a);
+    // ... some operations on 'a' (dangling pointer)
+    return 0;
+}
+```
+3. **Double Free**: Attempting to free the same memory block more than once can lead to an undefined behavior, program crashes, or corruption of the memory heap. Always ensure that a pointer is only freed once.
+```c
+int* a = (int*)malloc(5 * sizeof(int));
+// ... some operations on 'a'
+free(a);
+free(a); // Double free error
+```
+4. **Null Pointer Dereference**: Always check if the pointer returned by `malloc`, `calloc`, or `realloc` is `NULL` before using it.
+```c
+int* a = (int*)malloc(5 * sizeof(int));
+a[5] = 10; // a might be NULL, the program is trying to access an invalid memory location
+          // this can cause a segmentation fault error or a crash
+free(a);
+```
+
+5. **Buffer Overflow**: Allocating insufficient memory for a data structure can lead to buffer overflows, which can cause security vulnerabilities and program crashes.
+
+```c
+char *buffer = (char *)malloc(10 * sizeof(char));
+
+if (buffer == NULL) {
+  printf("Memory allocation failed\n");
+  return 1;
+}
+
+// Attempt to copy a string longer than the allocated buffer
+// this will cause a heap-based buffer overflow
+strcpy(buffer, "This is a string that is clearly longer than 10 bytes.");
+
+printf("Buffer content: %s\n", buffer); // Undefined behavior --> error or crash
+
+free(buffer); // Free the allocated memory
+}
+```
+
+
 # Exercises
 
 ## Exercise 1
@@ -462,7 +654,7 @@ Output:
 3
 ```
 
-## Soal 2
+## Exercise 2
 Create a struct that stores the final exam grades for N-amount of freshmen. Data for each freshman is recorded, containing name, grades for Mathematics, Science, Bahasa Indonesia, and English. After that, create a function that inserts a list of final exam grades and shows all data according to the student names.
 
 P.S.: insert order is Mathematics, Science, Bahasa Indonesia, English. Below is sample input-output. 4 denotes the number of students to be inserted. The number 3 in the end denotes the amount of students requested to be shown.
