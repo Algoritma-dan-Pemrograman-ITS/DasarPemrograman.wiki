@@ -462,11 +462,11 @@ int main()
 # Memory Management
 ## Memory layout in C
 In a C program, memory location is divided into several segments, namely:
-1. Code/Text Segment: stores the program code (instructions).
-2. Data Segment: stores global and static variables that are initialized.
-3. BSS Segment: stores global and static variables that are uninitialized.
-4. Heap Segment: stores dynamically allocated memory during program execution.
-5. Stack Segment: stores local variables and function call information.
+1. **Code/Text Segment**: stores the program code (instructions).
+2. **Data Segment**: stores global and static variables that are initialized.
+3. **BSS Segment**: stores global and static variables that are uninitialized.
+4. **Heap Segment**: stores dynamically allocated memory during program execution.
+5. **Stack Segment**: stores local variables and function call information.
 
 ![memory_layout](https://github.com/user-attachments/assets/a1f1678f-8b3d-40c6-8a6a-342581c38c29)
 
@@ -492,7 +492,7 @@ void function() {
 ```
 
 ## Static Memory vs Dynamic Memory
-Notice how the heap segment is not mentioned in the code above, it is because the heap segment is exclusively used for when we explicitly allocate memory during program execution. This is known as __dynamic memory allocation__.
+Notice how the heap segment is not mentioned in the code above. It is because the heap segment is exclusively used for when we explicitly allocate memory during program execution. This is known as __dynamic memory allocation__.
 
 Dynamic memory differs from static memory allocation in many ways, such as:
 | Aspect            | Static Memory Allocation                                    | Dynamic Memory Allocation                                      |
@@ -564,6 +564,7 @@ int main() {
     
     // Step 4: Free the allocated memory
     free(a);
+    free(b);
     return 0;
 }
 ```
@@ -630,7 +631,6 @@ strcpy(buffer, "This is a string that is clearly longer than 10 bytes.");
 printf("Buffer content: %s\n", buffer); // Undefined behavior --> error or crash
 
 free(buffer); // Free the allocated memory
-}
 ```
 
 
