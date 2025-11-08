@@ -1,17 +1,34 @@
 ## Daftar Isi
 - [Pointer](#pointer)
-   + [Alamat Memori](#alamat-memori)
-   + [Pengenalan Pointer](#pengenalan-pointer)
-   + [Double Pointer](#double-pointer)
-   + [Pointer dan Array](#pointer-dan-array)
-   + [Pointer dan Fungsi](#pointer-dan-fungsi)
+  - [Alamat Memori](#alamat-memori)
+    - [Operator Address-Of (\&)](#operator-address-of-)
+  - [Pengenalan Pointer](#pengenalan-pointer)
+    - [Deklarasi Variabel Pointer](#deklarasi-variabel-pointer)
+    - [Inisialisasi Variabel Pointer](#inisialisasi-variabel-pointer)
+    - [Assignment Variabel Pointer](#assignment-variabel-pointer)
+    - [Operator Dereference (\*)](#operator-dereference-)
+  - [Double Pointer](#double-pointer)
+  - [Pointer dan Array](#pointer-dan-array)
+  - [Pointer dan Fungsi](#pointer-dan-fungsi)
+    - [Pass by Value](#pass-by-value)
+    - [Pass by Address/Reference](#pass-by-addressreference)
 - [Struct](#struct)
-   + [Pengenalan Struct](#pengenalan-struct)
-   + [Deklarasi Struct](#deklarasi-struct)
-   + [Variabel Struct](#variabel-struct)
-   + [Akses Member Struct](#akses-member-struct)
-   + [Array of Struct](#array-of-struct)
+  - [Pengenalan Struct](#pengenalan-struct)
+    - [Deklarasi Struct](#deklarasi-struct)
+    - [Variabel Struct](#variabel-struct)
+    - [Akses Member Struct](#akses-member-struct)
+    - [Array of Struct](#array-of-struct)
+- [Pengelolaan Memory](#pengelolaan-memory)
+  - [Layout memory di dalam C](#layout-memory-di-dalam-c)
+  - [Memory Statis vs Memory Dinamis](#memory-statis-vs-memory-dinamis)
+  - [Pengunaan Memory Dinamis](#pengunaan-memory-dinamis)
+    - [Perbedaan antara malloc dan calloc](#perbedaan-antara-malloc-dan-calloc)
+    - [Menggunakan memory dinamis di C](#menggunakan-memory-dinamis-di-c)
+  - [Common Pitfalls](#common-pitfalls)
 - [Soal Latihan](#soal-latihan)
+  - [Soal 1](#soal-1)
+  - [Soal 2](#soal-2)
+  - [Soal 3](#soal-3)
 
 ***
 
@@ -441,6 +458,173 @@ int main()
     
     return 0;
 }
+```
+
+# Pengelolaan Memory
+## Layout memory di dalam C
+Di dalam program C, lokasi memori itu dibagi menjadi beberapa segment, yaitu:
+1. **Code/Text Segment**: menyimpan kode program (instruksi).
+2. **Data Segment**: menyimpan variabel global dan statis yang diinisialisasi.
+3. **BSS Segment**: menyimpan variabel global dan statis yang tidak diinisialisasi.
+4. **Heap Segment**: menyimpan memori yang dialokasikan secara dinamis selama eksekusi program.
+5. **Stack Segment**: menyimpan variabel lokal dan informasi pemanggilan fungsi.    
+
+![memory_layout](https://github.com/user-attachments/assets/a1f1678f-8b3d-40c6-8a6a-342581c38c29)
+
+Di dalam modul sebelumnya, setiap kali kita deklarasi sebuah variabel, variabel itu biasanya disimpan dalam stack segment atau data/BSS segment, sedangkan semua kode program disimpan di code/text segment.
+
+```c
+#include <stdio.h>
+
+int a = 10; // 'a' itu disimpan di data segment
+char b; // 'b' itu disimpan di BSS segment
+
+void function() {
+    static int c = 20; // 'c' itu disimpan di data segment
+
+    static char d; // 'd' itu disimpan di BSS segment
+
+    int e; // 'e' itu disimpan di stack segment
+
+    long long int f[1000] = {0}; // 'f' itu disimpan di stack segment
+}
+
+// Semua instruksi ini disimpan di code/text segment
+```
+
+## Memory Statis vs Memory Dinamis
+Perhatikan bahwa heap segment itu tidak ada dibahas dari kode diatas. Itu dikarenakan heap segment itu khusus digunakan untuk ketika kita secara eksplisit mengalokasikan memori selama eksekusi program. Ini dikenal sebagai __alokasi memori dinamis__.
+
+Memori dinamis berbeda dengan alokasi memori statis dalam banyak hal, seperti:
+| Aspek            | Static Memory Allocation                                    | Dynamic Memory Allocation                                      |
+|------------------|-------------------------------------------------------------|----------------------------------------------------------------|
+| Kecepatan             | Umumnya lebih cepat                                            | Umumnya lebih lambat                                               |
+| Batasan Ukuran  | Dibatasi oleh ukuran tumpukan yang diinisialisasi (biasanya lebih kecil)         | Dibatasi oleh memori sistem (biasanya lebih besar)                      |
+| Ukuran Memori       | Tetap pada saat kompilasi (yaitu sebelum program dijalankan) | Dapat disesuaikan pada saat runtime (yaitu saat program sedang berjalan) |
+| Masa Pakai Memori   | Dikelola secara otomatis oleh compiler                       | Harus dikelola secara manual oleh programmer                     |
+| Alokasi Memori | Dilakukan secara otomatis saat variabel dideklarasikan              | Dilakukan secara eksplisit melalui fungsi perpustakaan                      |
+| Keamanan          | Lebih sedikit rentan terhadap kebocoran memori                                  | Lebih rentan terhadap kebocoran memori jika tidak dikelola dengan baik             |
+
+
+## Pengunaan Memory Dinamis
+Alokasi memori dinamis itu dilakukan dengan fungsi-fungsi yang disediakan oleh library `stdlib.h`, yaitu:
+| Fungsi                              | Deskripsi                                                                                                                                                                                                                                                            | Return Value                                                               |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `malloc(size_t size)`                 | Mengalokasikan blok memori berukuran `size`. Isi memori yang dialokasikan mungkin mengandung nilai acak.                                                                                                                                                         | Pointer ke blok memori yang dialokasikan atau `NULL` jika alokasi gagal.   |
+| `calloc(size_t num, size_t size)`     | Mengalokasikan memori untuk array dengan `num` elemen, masing-masing berukuran `size` byte, dan menginisialisasi semua byte dalam penyimpanan yang dialokasikan menjadi nol.                                                                                                                           | Pointer ke blok memori yang dialokasikan atau `NULL` jika alokasi gagal.   |
+| `realloc(void *ptr, size_t new_size)` | Mengubah ukuran blok memori yang ditunjuk oleh `ptr` menjadi `new_size` byte. Isi memori akan tetap sama dalam rentang dari awal blok hingga batas minimum antara ukuran lama dan baru. Jika ukuran baru lebih besar, memori tambahan tidak akan diinisialisasi. | Pointer ke blok memori yang dialokasikan ulang atau `NULL` jika alokasi gagal. |
+| `free(void *ptr)`                     | Membebaskan memori yang sebelumnya dialokasikan oleh panggilan ke `malloc`, `calloc`, atau `realloc`. Fungsi ini tidak mengembalikan nilai.                                                                                                                                      | None                                                                       |
+
+### Perbedaan antara malloc dan calloc
+Baik `malloc` maupun `calloc` dapat digunakan secara bergantian untuk mengalokasikan memori. Namun, terdapat beberapa perbedaan kunci antara kedua fungsi tersebut: 
+```markdown
+Saat menginisialisasi memori, `malloc` hanya mengalokasikan memori tanpa membersihkan data sebelumnya, artinya memori yang dialokasikan mungkin mengandung nilai sampah.
+
+Saat menginisialisasi memori, `calloc` mengalokasikan memori dan secara sengaja menginisialisasi semua byte menjadi nol.
+```
+Dari sudut pandang yang sederhana, `calloc` seharusnya selalu diutamakan daripada `malloc`, karena menjamin bahwa memori yang dialokasikan diinisialisasi menjadi nol. Namun, `calloc` umumnya **lebih lambat** daripada `malloc` karena langkah tambahan dalam menginisialisasi memori.
+
+### Menggunakan memory dinamis di C
+Penggunaan alokasi memori dinamis yang tepat dalam C melibatkan langkah-langkah berikut:
+1. Sertakan perpustakaan `stdlib.h`.
+2. Alokasikan memori menggunakan `malloc` atau `calloc`.
+3. Gunakan memori yang telah dialokasikan.
+   1. Ubah ukuran memori yang telah dialokasikan menggunakan `realloc` jika diperlukan.
+4. Bebaskan memori yang telah dialokasikan menggunakan `free` untuk menghindari kebocoran memori.
+
+Contoh sederhana penggunaan alokasi memori dinamis dalam C:
+```c
+#include <stdio.h>
+#include <stdlib.h> // Langkah 1: include library stdlib.h
+
+int main() {
+    // Langkah 2: Alokasikan memori untuk array 5 integer
+    int* a = (int*) malloc(5 * sizeof(int));
+    char* b = (char*) calloc(10, sizeof(char));
+    if (a == NULL) {
+        printf("Alokasi memori gagal\n");
+        return 1; // Keluar jika alokasi memori gagal
+        // return 1 menandakan terjadi kesalahan
+    }
+    if (b == NULL) {
+        printf("Alokasi memori gagal\n");
+        free(a); // Bebaskan memori yang telah dialokasikan sebelum keluar
+        return 1; // return jika salah satu alokasi memori gagal
+    }
+    // Catatan: Disarankan untuk tidak memeriksa kedua pointer dalam pernyataan if yang sama
+    // Alasan akan dijelaskan di bagian Common Pitfalls
+
+    // Langkah 3: Gunakan memori yang dialokasikan
+    for (int i = 0; i < 5; i++) {
+        a[i] = i + 1;
+    }
+
+    for (int i = 0; i < 5; i++) {
+        printf("%d ", a[i]);
+    }
+    
+    // Langkah 4: Bebaskan memori yang dialokasikan
+    free(a);
+    free(b);
+    return 0;
+}
+```
+
+## Common Pitfalls
+Saat menggunakan alokasi memori dinamis, ada beberapa jebakan umum yang harus diketahui oleh setiap programmer:
+1. **Kebocoran Memori**: kebocoran memori adalah segmen memori yang tidak lagi dibutuhkan tetapi tidak dilepaskan kembali ke sistem. Hal ini dapat menyebabkan penggunaan memori yang meningkat karena program mungkin berakhir tetapi memori masih dialokasikan/digunakan, sehingga sebagian dari memori keseluruhan menjadi tidak dapat digunakan. Pastikan selalu bahwa setiap panggilan `malloc`, `calloc`, atau `realloc` disertai dengan panggilan `free` yang sesuai.
+```c
+int main() {
+    int* a = (int*)malloc(5 * sizeof(int));
+    int* b = (int*)malloc(10 * sizeof(int));
+    if (a == NULL || b == NULL) { // Pemeriksaan yang salah
+        printf(“Alokasi memori gagal\n”);
+        
+        // Dalam situasi ini, memori mana yang harus dibebaskan?
+        // Program kita seharusnya dapat mengalokasikan memori untuk a dan b
+        // tetapi jika salah satunya gagal, kita tidak tahu mana yang gagal
+        free(a); 
+        free(b); 
+        return 1; 
+    }
+    // Tidak ada free(a); menyebabkan kebocoran memori
+    return 0;
+}
+```
+2. **Dangling Pointers**: Mengakses memori yang telah dibebaskan dapat menyebabkan perilaku yang tidak terdefinisi. Perilaku yang tidak terdefinisi dapat menyebabkan hasil yang tidak terduga, crash, atau kerentanan keamanan. Selalu atur penunjuk ke `NULL` setelah membebaskannya untuk menghindari penunjuk yang tergantung.
+```c
+int main() {
+    int* a = (int*)malloc(5 * sizeof(int));
+    // ... beberapa operasi pada ‘a’
+    free(a);
+    // ... beberapa operasi pada ‘a’ (Dangling Pointer)
+    return 0;
+}
+```
+3. **Double Free**: Mencoba membebaskan blok memori yang sama lebih dari sekali dapat menyebabkan perilaku yang tidak terdefinisi, program crash, atau kerusakan pada tumpukan memori. Pastikan selalu bahwa sebuah pointer hanya dibebaskan sekali.
+```c
+int* a = (int*)malloc(5 * sizeof(int));
+// ... beberapa operasi pada ‘a’
+free(a);
+free(a); // Kesalahan Double Free
+```
+5. **Buffer Overflow**: Alokasi memori yang tidak cukup untuk struktur data dapat menyebabkan buffer overflow, yang dapat menimbulkan kerentanan keamanan dan kegagalan program.
+
+```c
+char *buffer = (char *)malloc(10 * sizeof(char));
+
+if (buffer == NULL) {
+  printf(“Alokasi memori gagal\n”);
+  return 1;
+}
+
+// Mencoba copy string yang lebih panjang dari buffer yang dialokasikan
+// ini akan menyebabkan buffer overflow dari heap
+strcpy(buffer, “Ini adalah string yang jelas lebih panjang dari 10 byte.”);
+
+printf(“Isi buffer: %s\n”, buffer); // Undefined behaviour --> error atau crash
+
+free(buffer); // free memory yang dialokasikan
 ```
 
 # Soal Latihan
