@@ -517,11 +517,11 @@ Alokasi memori dinamis itu dilakukan dengan fungsi-fungsi yang disediakan oleh l
 
 ### Perbedaan antara malloc dan calloc
 Baik `malloc` maupun `calloc` dapat digunakan secara bergantian untuk mengalokasikan memori. Namun, terdapat beberapa perbedaan kunci antara kedua fungsi tersebut: 
-```markdown
-Saat menginisialisasi memori, `malloc` hanya mengalokasikan memori tanpa membersihkan data sebelumnya, artinya memori yang dialokasikan mungkin mengandung nilai sampah.
 
-Saat menginisialisasi memori, `calloc` mengalokasikan memori dan secara sengaja menginisialisasi semua byte menjadi nol.
-```
+Saat menginisialisasi memori, `malloc` hanya mengalokasikan memori tanpa membersihkan data sebelumnya, artinya memori yang dialokasikan mungkin mengandung nilai sampah.  
+
+Saat menginisialisasi memori, `calloc` mengalokasikan memori dan secara sengaja menginisialisasi semua byte menjadi nol.  
+
 Dari sudut pandang yang sederhana, `calloc` seharusnya selalu diutamakan daripada `malloc`, karena menjamin bahwa memori yang dialokasikan diinisialisasi menjadi nol. Namun, `calloc` umumnya **lebih lambat** daripada `malloc` karena langkah tambahan dalam menginisialisasi memori.
 
 ### Menggunakan memory dinamis di C
