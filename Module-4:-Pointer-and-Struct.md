@@ -18,6 +18,7 @@
     - [Struct Variables](#struct-variables)
     - [Accessing Struct Members](#accessing-struct-members)
     - [Array of Struct](#array-of-struct)
+    - [Pointer of Struct](#pointer-of-struct)
 - [Memory Management](#memory-management)
   - [Memory layout in C](#memory-layout-in-c)
   - [Static Memory vs Dynamic Memory](#static-memory-vs-dynamic-memory)
@@ -454,6 +455,30 @@ int main()
     printf("%d %d\n", arr[0].x, arr[0].y);
     printf("%d %d\n", arr[1].x, arr[1].y);
     printf("%d %d\n", arr[2].x, arr[2].y);
+    
+    return 0;
+}
+```
+
+### Pointer of Struct
+
+We can also create pointer to variables with struct data type. To access the members, use arrow operator (->). Arrow operator has similar uses with dot operator (.).
+
+```c
+#include <stdio.h>
+struct Point {
+    int x, y;
+    int* ptr;
+};
+
+int main()
+{
+    int val = 50;
+    struct Point *coordinate;
+    coordinate->x = 5; coordinate->y = 10;
+    coordinate->ptr = &val;
+
+    printf("%d %d %d\n", coordinate->x, coordinate->y, *coordinate->ptr);
     
     return 0;
 }
