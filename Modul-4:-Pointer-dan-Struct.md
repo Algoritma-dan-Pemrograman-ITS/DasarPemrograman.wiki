@@ -18,6 +18,7 @@
     - [Variabel Struct](#variabel-struct)
     - [Akses Member Struct](#akses-member-struct)
     - [Array of Struct](#array-of-struct)
+    - [Pointer dan Struct](#pointer-dan-struct)
 - [Pengelolaan Memory](#pengelolaan-memory)
   - [Layout memory di dalam C](#layout-memory-di-dalam-c)
   - [Memory Statis vs Memory Dinamis](#memory-statis-vs-memory-dinamis)
@@ -455,6 +456,30 @@ int main()
     printf("%d %d\n", arr[0].x, arr[0].y);
     printf("%d %d\n", arr[1].x, arr[1].y);
     printf("%d %d\n", arr[2].x, arr[2].y);
+    
+    return 0;
+}
+```
+
+### Pointer dan Struct
+
+Kita juga dapat membuat pointer menuju variabel dengan tipe data struct. Untuk mengakses atribut di dalam struct, digunakan operator arrow (->). Operator arrow memiliki fungsi yang mirip dengan operator dot (.).
+
+```c
+#include <stdio.h>
+struct Point {
+    int x, y;
+    int* ptr;
+};
+
+int main()
+{
+    int val = 50;
+    struct Point *coordinate;
+    coordinate->x = 5; coordinate->y = 10;
+    coordinate->ptr = &val;
+
+    printf("%d %d %d\n", coordinate->x, coordinate->y, *coordinate->ptr);
     
     return 0;
 }
